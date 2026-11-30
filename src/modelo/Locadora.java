@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Locadora {
-    // ei iago, eu coloquei 50 como valor provisório
     public static final double MULTA_DIARIA_ATRASO = 50.0;
 
     private final String nome;

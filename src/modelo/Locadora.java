@@ -250,3 +250,114 @@ public double calcularCustoMensalTotalManutencao() {
 public double getFaturamentoTotal() {
     return faturamentoTotal;
 }
+
+    // Codigo do Iago S.
+    
+    public void alterarDiariaVeiculo(String placa, double novaDiaria) {
+        if (placa == null || placa.isBlank()) {
+            throw new IllegalArgumentException("A placa deve ser informada.");
+        }
+        if (novaDiaria <= 0) {
+            throw new IllegalArgumentException("A nova diária deve ser maior que zero.");
+        }
+
+        Veiculo veiculo = buscarVeiculoPorPlaca(placa);
+        if (veiculo == null) {
+            throw new IllegalArgumentException("Veículo não encontrado com a placa informada.");
+        }
+
+        veiculo.alterarDiariaBase(novaDiaria);
+    }
+
+    public void removerVeiculo(String placa) {
+        if (placa == null || placa.isBlank()) {
+            throw new IllegalArgumentException("A placa deve ser informada.");
+        }
+
+        Veiculo veiculo = buscarVeiculoPorPlaca(placa);
+        if (veiculo == null) {
+            throw new IllegalArgumentException("Veículo não encontrado com a placa informada.");
+        }
+        if (!veiculo.isDisponivel()) {
+            throw new IllegalStateException("Não é possível remover um veículo alugado ou indisponível.");
+        }
+
+        veiculos.remove(veiculo);
+        if (veiculo instanceof Manutenivel manutenivel) {
+            manuteniveis.remove(manutenivel);
+        }
+    }
+
+    public void alterarTelefoneCliente(String documento, String novoTelefone) {
+        if (documento == null || documento.isBlank()) {
+            throw new IllegalArgumentException("O documento deve ser informado.");
+        }
+
+        Cliente cliente = buscarClientePorDocumento(documento);
+        if (cliente == null) {
+            throw new IllegalArgumentException("Cliente não encontrado com o documento informado.");
+        }
+
+        cliente.alterarTelefone(novoTelefone);
+    }
+
+    public void removerCliente(String documento) {
+        if (documento == null || documento.isBlank()) {
+            throw new IllegalArgumentException("O documento deve ser informado.");
+        }
+
+        Cliente cliente = buscarClientePorDocumento(documento);
+        if (cliente == null) {
+            throw new IllegalArgumentException("Cliente não encontrado com o documento informado.");
+        }
+
+        for (Aluguel aluguel : alugueis) {
+            if (aluguel.getCliente().equals(cliente) && !aluguel.isEncerrado()) {
+                throw new IllegalStateException("Não é possível remover um cliente com aluguel em andamento.");
+            }
+        }
+
+        clientes.remove(cliente);
+    }
+
+    public void enviarVeiculoParaManutencao(String placa) {
+        if (placa == null || placa.isBlank()) {
+            throw new IllegalArgumentException("A placa deve ser informada.");
+        }
+
+        Veiculo veiculo = buscarVeiculoPorPlaca(placa);
+        if (veiculo == null) {
+            throw new IllegalArgumentException("Veículo não encontrado com a placa informada.");
+        }
+        if (veiculo.isEmManutencao()) {
+            throw new IllegalStateException("O veículo já está em manutenção.");
+        }
+        if (!veiculo.isDisponivel()) {
+            throw new IllegalStateException("O veículo não está disponível no momento.");
+        }
+
+        veiculo.alterarEmManutencao(true);
+        veiculo.alterarDisponivel(false);
+    }
+
+    public void retornarVeiculoDaManutencao(String placa) {
+        if (placa == null || placa.isBlank()) {
+            throw new IllegalArgumentException("A placa deve ser informada.");
+        }
+
+        Veiculo veiculo = buscarVeiculoPorPlaca(placa);
+        if (veiculo == null) {
+            throw new IllegalArgumentException("Veículo não encontrado com a placa informada.");
+        }
+        if (!veiculo.isEmManutencao()) {
+            throw new IllegalStateException("O veículo não está em manutenção.");
+        }
+
+        veiculo.alterarEmManutencao(false);
+        veiculo.alterarDisponivel(true);
+    }
+
+    public String getNome() {
+        return nome;
+    }
+}

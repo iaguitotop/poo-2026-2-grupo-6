@@ -125,7 +125,7 @@ public Aluguel alugarVeiculo(String documentoCliente, String placaVeiculo, int d
 
     double valorBruto = veiculo.calcularAluguel(dias);
     double desconto = cliente.percentualDeDesconto();
-    double valorFinal = valorBruto * (1 - desconto / 100.0);
+    double valorFinal = valorBruto * (1 - desconto);
 
     Aluguel aluguel = new Aluguel(cliente, veiculo, dias, valorFinal);
 

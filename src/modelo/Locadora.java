@@ -183,7 +183,7 @@ public double estenderAluguel(int codigoAluguel, int diasExtras) {
 
     double valorBruto = veiculo.calcularAluguel(diasExtras);
     double desconto = cliente.percentualDeDesconto();
-    double valorAdicional = valorBruto * (1 - desconto / 100.0);
+    double valorAdicional = valorBruto * (1 - desconto);
 
     aluguel.adicionarDias(diasExtras, valorAdicional);
 

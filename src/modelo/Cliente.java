@@ -23,6 +23,13 @@ public abstract class Cliente {
         this.telefone = telefone;
     }
 
+    public void alterarTelefone(String novoTelefone) {
+    if (novoTelefone == null || novoTelefone.isBlank()) {
+        throw new IllegalArgumentException("O telefone deve ser informado.");
+    }
+    this.telefone = novoTelefone;
+    }
+
     //método abstrato pra calcular o percentual de desconto
     public abstract double percentualDeDesconto();
     
@@ -40,11 +47,4 @@ public abstract class Cliente {
     }
 
 
-}
-
-public void alterarTelefone(String novoTelefone) {
-    if (novoTelefone == null || novoTelefone.isBlank()) {
-        throw new IllegalArgumentException("O telefone deve ser informado.");
-    }
-    this.telefone = novoTelefone;
 }

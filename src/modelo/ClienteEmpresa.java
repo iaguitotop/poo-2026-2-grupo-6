@@ -8,6 +8,6 @@ public class ClienteEmpresa extends Cliente {
 
     @Override
     public double percentualDeDesconto() {
-        return 0.10;
+        return 0.30;
     }
 }

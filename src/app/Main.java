@@ -1,11 +1,7 @@
 package app;
 
 import java.util.Scanner;
-import modelo.Locadora;
-import modelo.Veiculo;
-import modelo.Carro;
-import modelo.Moto;
-import modelo.Van;
+import modelo.*;
 
 public class Main {
     public static void main(String[] args) {
@@ -22,20 +18,22 @@ public class Main {
             System.out.println("0. Sair");
             System.out.print("Escolha uma opção: ");
 
-            String entrada = scanner.nextLine(); // Guardando a string escaneada em uma variável antes de converter para int.
+            String entrada = scanner.nextLine();
 
             try {
-                opcao = Integer.parseInt(entrada); // Agora a string é convertida para int. Também daria para converter sem criar a variável entrada.
+                opcao = Integer.parseInt(entrada);
 
                 switch (opcao) {
                     case 1:
                         menuVeiculos(scanner, locadora);
                         break;
 
-                    case 2: // Os cases 2 e 3 são da parte do Iago Ayres.
+                    case 2:
+                        menuClientes(scanner, locadora);
                         break;
 
                     case 3:
+                        menuLocacoesRelatorios(scanner, locadora);
                         break;
 
                     case 0:
@@ -72,7 +70,8 @@ public class Main {
             System.out.print("Escolha uma opção: ");
 
             try {
-                opcao = Integer.parseInt(scanner.nextLine()); // Convertendo diretamente sem o uso de uma variável auxiliar.
+                opcao = Integer.parseInt(scanner.nextLine()); // Convertendo diretamente sem o uso de uma variável
+                                                              // auxiliar.
 
                 switch (opcao) {
                     case 1:
@@ -85,10 +84,9 @@ public class Main {
                         } else {
                             for (Veiculo veiculo : locadora.getVeiculos()) { // Exemplo de polimorfismo.
                                 System.out.println(
-                                    veiculo.consultarPlaca() + " - " +
-                                    veiculo.consultarModelo() + " - R$ " +
-                                    veiculo.consultarDiariaBase()
-                                );
+                                        veiculo.consultarPlaca() + " - " +
+                                                veiculo.consultarModelo() + " - R$ " +
+                                                veiculo.consultarDiariaBase());
                             }
                         }
 
@@ -224,4 +222,136 @@ public class Main {
         locadora.retornarVeiculoDaManutencao(placa);
         System.out.println("Veículo retornou da manutenção.");
     }
+
+    private static void menuClientes(Scanner scanner, Locadora locadora) {
+        int opcao = -1;
+
+        while (opcao != 0) {
+            System.out.println("\n=== Menu Clientes ===");
+            System.out.println("1. Cadastrar Cliente");
+            System.out.println("2. Listar Clientes");
+            System.out.println("3. Buscar Cliente por CPF");
+            System.out.println("4. Alterar Telefone do Cliente");
+            System.out.println("5. Remover Cliente");
+            System.out.println("0. Voltar");
+            System.out.print("Escolha uma opção: ");
+            try {
+                opcao = Integer.parseInt(scanner.nextLine());
+
+                switch (opcao) {
+                    case 1:
+                        cadastrarCliente(scanner, locadora);
+                        break;
+                    case 2:
+                        if (locadora.getClientes().isEmpty()) {
+                            System.out.println("Nenhum cliente cadastrado.");
+                        } else {
+                            for (Cliente cliente : locadora.getClientes()) {
+                                System.out.println(
+                                        "CPF: " + cliente.getDocumento() +
+                                                ", Nome: " + cliente.getNome() +
+                                                ", Telefone: " + cliente.getTelefone() + "\n\n");
+                            }
+                        }
+                    default:
+                        System.out.println("Opção inválida.");
+                        break;
+
+                    case 3:
+                        buscarCliente(scanner, locadora);
+                        break;
+
+                    case 4:
+                        alterarTelefoneCliente(scanner, locadora);
+                        break;
+
+                    case 5:
+                        removerCliente(scanner, locadora);
+                        break;
+
+                    case 0:
+                        System.out.println("Voltando ao menu principal.");
+                        break;
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Opção inválida.");
+            } catch (IllegalArgumentException | IllegalStateException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    private static void cadastrarCliente(Scanner scanner, Locadora locadora) {
+        System.out.println("Tipo: 1. Pessoa Física (CPF)  2. Empresa (CNPJ)");
+        System.out.print("Escolha o tipo: ");
+        int tipo = Integer.parseInt(scanner.nextLine());
+
+        System.out.print("Nome: ");
+        String nome = scanner.nextLine();
+
+        System.out.print("Documento (digite apenas números): ");
+        String documento = scanner.nextLine();
+
+        System.out.print("Telefone: ");
+        String telefone = scanner.nextLine();
+
+        Cliente cliente;
+
+        switch (tipo) {
+            case 1:
+                cliente = new ClientePessoaFisica(nome, documento, telefone);
+                break;
+
+            case 2:
+                cliente = new ClienteEmpresa(nome, documento, telefone);
+                break;
+
+            default:
+                System.out.println("Tipo inválido.");
+                return;
+        }
+        locadora.cadastrarCliente(cliente);
+        System.out.println("Cliente cadastrado com sucesso.");
+
+    }
+
+    private static void buscarCliente(Scanner scanner, Locadora locadora) {
+        System.out.print("Digite o CPF ou CNPJ do cliente: ");
+        String documento = scanner.nextLine();
+
+        Cliente cliente = locadora.buscarClientePorDocumento(documento);
+
+        if (cliente == null) {
+            System.out.println("Cliente não encontrado.");
+        } else {
+            System.out.println("Nome: " + cliente.getNome());
+            System.out.println("Documento: " + cliente.getDocumento());
+            System.out.println("Telefone: " + cliente.getTelefone());
+            System.out.println("Desconto: " + (cliente.percentualDeDesconto() * 100) + "%");
+        }
+    }
+
+    private static void alterarTelefoneCliente(Scanner scanner, Locadora locadora) {
+        System.out.print("Digite o documento do cliente: ");
+        String documento = scanner.nextLine();
+
+        System.out.print("Digite o novo telefone: ");
+        String novoTelefone = scanner.nextLine();
+
+        locadora.alterarTelefoneCliente(documento, novoTelefone);
+        System.out.println("Telefone alterado com sucesso.");
+    }
+
+    private static void removerCliente(Scanner scanner, Locadora locadora) {
+        System.out.print("Digite o documento do cliente: ");
+        String documento = scanner.nextLine();
+
+        locadora.removerCliente(documento);
+        System.out.println("Cliente removido com sucesso.");
+    }
+
+
+    private static void menuLocacoesRelatorios(Scanner scanner, Locadora locadora) {
+    }
+
 }

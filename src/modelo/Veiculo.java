@@ -28,41 +28,41 @@ public abstract class Veiculo {
 
     }
 
-        public abstract double calcularAluguel(int dias);
+    public abstract double calcularAluguel(int dias);
 
-        public String consultarPlaca() {
-            return placa;
+    public String consultarPlaca() {
+        return placa;
+    }
+
+    public String consultarModelo() {
+        return modelo;
+    }
+
+    public double consultarDiariaBase() {
+        return diariaBase;
+    }
+
+    public boolean isDisponivel() {
+        return disponivel;
+    }
+
+    public boolean isEmManutencao() {
+        return emManutencao;
+    }
+
+    public void alterarDiariaBase(double diariaBase) {
+        if (diariaBase <= 0) {
+            throw new IllegalArgumentException("O valor da diária deve ser maior que 0.");
         }
 
-        public String consultarModelo() {
-            return modelo;
-        }
+        this.diariaBase = diariaBase;
+    }
 
-        public double consultarDiariaBase() {
-            return diariaBase;
-        }
+    public void alterarDisponivel(boolean disponivel) {
+        this.disponivel = disponivel;
+    }
 
-        public boolean isDisponivel() {
-            return disponivel;
-        }
-
-        public boolean isEmManutencao() {
-            return emManutencao;
-        }
-
-        public void alterarDiariaBase(double diariaBase) {
-            if (diariaBase <= 0) {
-                throw new IllegalArgumentException("O valor da diária deve ser maior que 0.");
-            }
-
-            this.diariaBase = diariaBase;
-        }
-
-        public void alterarDisponivel(boolean disponivel) {
-            this.disponivel = disponivel;
-        }
-
-        public void alterarEmManutencao(boolean emManutencao) {
-            this.emManutencao = emManutencao;
-        }
+    public void alterarEmManutencao(boolean emManutencao) {
+        this.emManutencao = emManutencao;
+    }
 }

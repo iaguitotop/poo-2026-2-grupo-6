@@ -350,9 +350,7 @@ public class Main {
         System.out.println("Cliente removido com sucesso.");
     }
 
-
     private static void menuLocacoesRelatorios(Scanner scanner, Locadora locadora) {
-        private static void menuLocacoesRelatorios(Scanner scanner, Locadora locadora) {
         int opcao = -1;
 
         while (opcao != 0) {
@@ -513,7 +511,6 @@ public class Main {
                                 " | Encerrado: " + a.isEncerrado());
             }
         }
-    }
     }
 
 }

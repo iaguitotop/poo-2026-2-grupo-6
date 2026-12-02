@@ -352,6 +352,168 @@ public class Main {
 
 
     private static void menuLocacoesRelatorios(Scanner scanner, Locadora locadora) {
+        private static void menuLocacoesRelatorios(Scanner scanner, Locadora locadora) {
+        int opcao = -1;
+
+        while (opcao != 0) {
+            System.out.println("\n=== Locações e Relatórios ===");
+            System.out.println("1. Alugar veículo");
+            System.out.println("2. Devolver veículo");
+            System.out.println("3. Estender aluguel");
+            System.out.println("4. Adicionar garagem");
+            System.out.println("5. Listar veículos disponíveis");
+            System.out.println("6. Listar aluguéis em andamento");
+            System.out.println("7. Histórico de aluguéis do cliente");
+            System.out.println("8. Custo mensal total de manutenção");
+            System.out.println("9. Faturamento total da locadora");
+            System.out.println("0. Voltar");
+            System.out.print("Escolha uma opção: ");
+
+            try {
+                opcao = Integer.parseInt(scanner.nextLine());
+
+                switch (opcao) {
+                    case 1:
+                        realizarAluguel(scanner, locadora);
+                        break;
+
+                    case 2:
+                        realizarDevolucao(scanner, locadora);
+                        break;
+
+                    case 3:
+                        realizarExtensao(scanner, locadora);
+                        break;
+
+                    case 4:
+                        adicionarGaragem(scanner, locadora);
+                        break;
+
+                    case 5:
+                        if (locadora.listarVeiculosDisponiveis().isEmpty()) {
+                            System.out.println("Nenhum veículo disponível no momento.");
+                        } else {
+                            for (Veiculo v : locadora.listarVeiculosDisponiveis()) {
+                                System.out.println(
+                                        v.consultarPlaca() + " - " +
+                                                v.consultarModelo() + " - R$ " +
+                                                v.consultarDiariaBase());
+                            }
+                        }
+                        break;
+
+                    case 6:
+                        if (locadora.listarAlugueisEmAndamento().isEmpty()) {
+                            System.out.println("Nenhum aluguel em andamento.");
+                        } else {
+                            for (Aluguel a : locadora.listarAlugueisEmAndamento()) {
+                                System.out.println(
+                                        "Código: " + a.getCodigo() +
+                                                " | Cliente: " + a.getCliente().getNome() +
+                                                " | Veículo: " + a.getVeiculo().consultarPlaca() +
+                                                " | Dias: " + a.getDias() +
+                                                " | Valor: R$ " + a.getValorPago());
+                            }
+                        }
+                        break;
+
+                    case 7:
+                        exibirHistoricoCliente(scanner, locadora);
+                        break;
+
+                    case 8:
+                        System.out.printf("Custo mensal total de manutenção: R$ %.2f%n",
+                                locadora.calcularCustoMensalTotalManutencao());
+                        break;
+
+                    case 9:
+                        System.out.printf("Faturamento total da locadora: R$ %.2f%n",
+                                locadora.getFaturamentoTotal());
+                        break;
+
+                    case 0:
+                        System.out.println("Voltando ao menu principal.");
+                        break;
+
+                    default:
+                        System.out.println("Opção inválida.");
+                        break;
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Digite um número válido.");
+            } catch (IllegalArgumentException | IllegalStateException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    private static void realizarAluguel(Scanner scanner, Locadora locadora) {
+        System.out.print("Digite o documento do cliente: ");
+        String documento = scanner.nextLine();
+
+        System.out.print("Digite a placa do veículo: ");
+        String placa = scanner.nextLine();
+
+        System.out.print("Digite a quantidade de dias: ");
+        int dias = Integer.parseInt(scanner.nextLine());
+
+        Aluguel aluguel = locadora.alugarVeiculo(documento, placa, dias);
+        System.out.printf("Aluguel realizado! Código: %d | Valor total: R$ %.2f%n",
+                aluguel.getCodigo(), aluguel.getValorPago());
+    }
+
+    private static void realizarDevolucao(Scanner scanner, Locadora locadora) {
+        System.out.print("Código do aluguel: ");
+        int codigo = Integer.parseInt(scanner.nextLine());
+
+        System.out.print("Dias de atraso (0 se no prazo): ");
+        int diasAtraso = Integer.parseInt(scanner.nextLine());
+
+        double multa = locadora.devolverVeiculo(codigo, diasAtraso);
+        System.out.printf("Veículo devolvido! Multa por atraso: R$ %.2f%n", multa);
+    }
+
+    private static void realizarExtensao(Scanner scanner, Locadora locadora) {
+        System.out.print("Código do aluguel: ");
+        int codigo = Integer.parseInt(scanner.nextLine());
+
+        System.out.print("Dias extras: ");
+        int diasExtras = Integer.parseInt(scanner.nextLine());
+
+        double valorAdicional = locadora.estenderAluguel(codigo, diasExtras);
+        System.out.printf("Aluguel estendido! Valor adicional: R$ %.2f%n", valorAdicional);
+    }
+
+    private static void adicionarGaragem(Scanner scanner, Locadora locadora) {
+        System.out.print("Nome/Identificação da garagem: ");
+        String nome = scanner.nextLine();
+
+        System.out.print("Custo mensal de manutenção da garagem: ");
+        double custoMensal = Double.parseDouble(scanner.nextLine());
+
+        Garagem garagem = new Garagem(nome, custoMensal);
+        locadora.adicionarGaragem(garagem);
+        System.out.println("Garagem adicionada com sucesso.");
+    }
+
+    private static void exibirHistoricoCliente(Scanner scanner, Locadora locadora) {
+        System.out.print("Documento do cliente: ");
+        String documento = scanner.nextLine();
+
+        var historico = locadora.listarHistoricoCliente(documento);
+        if (historico.isEmpty()) {
+            System.out.println("Nenhum aluguel encontrado para este cliente.");
+        } else {
+            for (Aluguel a : historico) {
+                System.out.println(
+                        "Código: " + a.getCodigo() +
+                                " | Veículo: " + a.getVeiculo().consultarPlaca() +
+                                " | Dias: " + a.getDias() +
+                                " | Valor: R$ " + a.getValorPago() +
+                                " | Encerrado: " + a.isEncerrado());
+            }
+        }
+    }
     }
 
 }

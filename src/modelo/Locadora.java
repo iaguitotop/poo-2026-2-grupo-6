@@ -55,8 +55,10 @@ public class Locadora {
         if (g == null) {
             throw new IllegalArgumentException("A garagem deve ser informada.");
         }
-        if (manuteniveis.contains(g)) {
-            throw new IllegalArgumentException("Essa garagem já foi adicionada.");
+        for (Manutenivel item : manuteniveis) {
+            if (item instanceof Garagem garagem && garagem.getNome().equalsIgnoreCase(g.getNome())) {
+                throw new IllegalArgumentException("Já existe uma garagem com esse nome.");
+            }
         }
 
         manuteniveis.add(g);

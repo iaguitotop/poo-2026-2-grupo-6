@@ -83,10 +83,10 @@ public class Main {
                             System.out.println("Nenhum veículo cadastrado.");
                         } else {
                             for (Veiculo veiculo : locadora.getVeiculos()) { // Exemplo de polimorfismo.
-                                System.out.println(
-                                        veiculo.consultarPlaca() + " - " +
-                                                veiculo.consultarModelo() + " - R$ " +
-                                                veiculo.consultarDiariaBase());
+                                System.out.printf("%s - %s - R$ %.2f%n",
+                                        veiculo.consultarPlaca(),
+                                        veiculo.consultarModelo(),
+                                        veiculo.consultarDiariaBase());
                             }
                         }
 
@@ -182,7 +182,7 @@ public class Main {
         } else {
             System.out.println("Placa: " + veiculo.consultarPlaca());
             System.out.println("Modelo: " + veiculo.consultarModelo());
-            System.out.println("Diária: R$ " + veiculo.consultarDiariaBase());
+            System.out.printf("Diária: R$ %.2f%n", veiculo.consultarDiariaBase());
             System.out.println("Disponível: " + veiculo.isDisponivel());
             System.out.println("Em manutenção: " + veiculo.isEmManutencao());
         }
@@ -230,7 +230,7 @@ public class Main {
             System.out.println("\n=== Menu Clientes ===");
             System.out.println("1. Cadastrar Cliente");
             System.out.println("2. Listar Clientes");
-            System.out.println("3. Buscar Cliente por CPF");
+            System.out.println("3. Buscar Cliente por CPF/CNPJ");
             System.out.println("4. Alterar Telefone do Cliente");
             System.out.println("5. Remover Cliente");
             System.out.println("0. Voltar");
@@ -248,13 +248,11 @@ public class Main {
                         } else {
                             for (Cliente cliente : locadora.getClientes()) {
                                 System.out.println(
-                                        "CPF: " + cliente.getDocumento() +
+                                        "Documento: " + cliente.getDocumento() +
                                                 ", Nome: " + cliente.getNome() +
-                                                ", Telefone: " + cliente.getTelefone() + "\n\n");
+                                                ", Telefone: " + cliente.getTelefone());
                             }
                         }
-                    default:
-                        System.out.println("Opção inválida.");
                         break;
 
                     case 3:
@@ -271,6 +269,10 @@ public class Main {
 
                     case 0:
                         System.out.println("Voltando ao menu principal.");
+                        break;
+
+                    default:
+                        System.out.println("Opção inválida.");
                         break;
                 }
             } catch (NumberFormatException e) {
@@ -392,10 +394,10 @@ public class Main {
                             System.out.println("Nenhum veículo disponível no momento.");
                         } else {
                             for (Veiculo v : locadora.listarVeiculosDisponiveis()) {
-                                System.out.println(
-                                        v.consultarPlaca() + " - " +
-                                                v.consultarModelo() + " - R$ " +
-                                                v.consultarDiariaBase());
+                                System.out.printf("%s - %s - R$ %.2f%n",
+                                        v.consultarPlaca(),
+                                        v.consultarModelo(),
+                                        v.consultarDiariaBase());
                             }
                         }
                         break;
@@ -410,7 +412,7 @@ public class Main {
                                                 " | Cliente: " + a.getCliente().getNome() +
                                                 " | Veículo: " + a.getVeiculo().consultarPlaca() +
                                                 " | Dias: " + a.getDias() +
-                                                " | Valor: R$ " + a.getValorPago());
+                                                " | Valor: R$ " + String.format("%.2f", a.getValorPago()));
                             }
                         }
                         break;
@@ -507,7 +509,7 @@ public class Main {
                         "Código: " + a.getCodigo() +
                                 " | Veículo: " + a.getVeiculo().consultarPlaca() +
                                 " | Dias: " + a.getDias() +
-                                " | Valor: R$ " + a.getValorPago() +
+                                " | Valor: R$ " + String.format("%.2f", a.getValorPago()) +
                                 " | Encerrado: " + a.isEncerrado());
             }
         }

@@ -14,43 +14,50 @@
 ## 2. Diagrama de Classes
 ![alt text](image.png)
 ## 3. Divisão de Tarefas (Quem fez o quê)
-## Iago A.
+> Organizado de acordo com o histórico de commits do repositório.
 
-**Classes:** Locadora, Aluguel e Cliente (abstrata)
+### Iago A. (iaguitotop)
+**Classes:** Cliente (abstrata) e Aluguel
 
-**Responsabilidades:**
-- Locadora com as listas e o método de valor total.
-- Aluguel com seus atributos e a ligação com Cliente e Veiculo.
-- Cliente com nome, documento e telefone. Integra tudo no final.
+**Contribuições:**
+- Criação e organização do repositório: README, diagrama de classes, `.gitignore` e `CODEOWNERS`.
+- Classe abstrata `Cliente` (nome, documento, telefone e `percentualDeDesconto()` abstrato).
+- Classe `Aluguel` (código automático, ligação com Cliente e Veiculo, `adicionarDias` e `encerrar`).
+- Ajustes nas regras de cálculo: acréscimo de 20% na Van, desconto na Moto, percentual de desconto de `ClienteEmpresa` e correção do cálculo de desconto na `Locadora`.
+- Menu de **Clientes** no `Main` (CRUD completo).
+- Revisão e merge dos Pull Requests, correção de conflitos e de código duplicado.
 
-## Iago S.
-
+### Iago S. (kirliepoc)
 **Classes:** ClientePessoaFisica e ClienteEmpresa
 
-**Responsabilidades:**
-- Herdam de Cliente e implementam `percentualDeDesconto()`.
+**Contribuições:**
+- `ClientePessoaFisica` e `ClienteEmpresa`, herdando de `Cliente` e implementando `percentualDeDesconto()`.
+- Método `alterarTelefone` em `Cliente`.
+- Métodos de gerenciamento na `Locadora`: `alterarDiariaVeiculo`, `removerVeiculo`, `alterarTelefoneCliente`, `removerCliente`, `enviarVeiculoParaManutencao` e `retornarVeiculoDaManutencao`.
 
-## Hansel
-
+### Hansel (hansel-oliveira)
 **Classes:** Veiculo (abstrata) e Moto
 
-**Responsabilidades:**
-- Veiculo com placa, modelo, diária e disponibilidade, e `calcularAluguel(int dias)`.
-- Moto implementa só o cálculo do aluguel.
+**Contribuições:**
+- Classe abstrata `Veiculo` (placa, modelo, diária, disponibilidade, manutenção e `calcularAluguel(int dias)`).
+- Classe `Moto`, com seu cálculo de aluguel.
+- Menu de **Veículos e Manutenção** no `Main` (cadastrar, listar, buscar, alterar diária, remover, enviar e retornar da manutenção).
 
-## James
-
+### James (jamesexesilva-hash)
 **Classes:** Carro e Van
 
-**Responsabilidades:**
-- Herdam de Veiculo e implementam Manutenivel.
+**Contribuições:**
+- `Carro` e `Van`, herdando de `Veiculo` e implementando `Manutenivel`.
+- Operações e relatórios da `Locadora`: `alugarVeiculo`, `devolverVeiculo` (com multa por atraso), `estenderAluguel`, `listarVeiculosDisponiveis`, `listarAlugueisEmAndamento`, `listarHistoricoCliente`, `calcularCustoMensalTotalManutencao` e `getFaturamentoTotal`.
 
-## Nicolas
+### Nicolas (nicolascpessoal-stack)
+**Classes:** Manutenivel (interface), Garagem e estrutura base da Locadora
 
-**Classes:** Manutenivel (interface) e Garagem
-
-**Responsabilidades:**
-- A interface com `custoMensalDeManutencao()`.
-- A Garagem com o atributo nome, implementando a interface.
+**Contribuições:**
+- Interface `Manutenivel` com `custoMensalDeManutencao()`.
+- Classe `Garagem` (nome e custo mensal), implementando a interface.
+- Estrutura base da `Locadora`: listas, `cadastrarVeiculo`, `cadastrarCliente`, `adicionarGaragem` e as buscas por placa, documento e código.
+- Menu de **Locações e Relatórios** no `Main`.
 
 ## 4. Declaração de Uso de IA
+O grupo utilizou ferramentas de Inteligência Artificial apenas como **suporte ao estudo**: para tirar dúvidas, entender melhor a estrutura do código e os conceitos de Programação Orientada a Objetos (herança, classes abstratas, interfaces, polimorfismo e encapsulamento) e revisar o código em busca de erros. A implementação das classes, as regras de negócio e as decisões de projeto foram feitas pelos integrantes do grupo.

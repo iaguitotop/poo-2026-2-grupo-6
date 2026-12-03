@@ -25,13 +25,13 @@ public abstract class Cliente {
 
     //Cosntrutor da classe Cliente
     public Cliente(String nome, String documento, String telefone) {
-        if (nome == null || nome.isEmpty()) {
+        if (nome == null || nome.isBlank()) {
             throw new IllegalArgumentException("O nome do cliente não pode ser nulo ou vazio.");
         }
-        if (documento == null || documento.isEmpty()) {
+        if (documento == null || documento.isBlank()) {
             throw new IllegalArgumentException("O documento do cliente não pode ser nulo ou vazio.");
         }
-        if (telefone == null || telefone.isEmpty()) {
+        if (telefone == null || telefone.isBlank()) {
             throw new IllegalArgumentException("O telefone do cliente não pode ser nulo ou vazio.");
         }
 

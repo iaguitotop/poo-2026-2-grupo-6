@@ -129,6 +129,25 @@ public class Main {
         }
     }
 
+    
+
+    private static void buscarVeiculo(Scanner scanner, Locadora locadora) {
+        System.out.print("Digite a placa: ");
+        String placa = scanner.nextLine();
+
+        Veiculo veiculo = locadora.buscarVeiculoPorPlaca(placa);
+
+        if (veiculo == null) {
+            System.out.println("Veículo não encontrado.");
+        } else {
+            System.out.println("Placa: " + veiculo.consultarPlaca());
+            System.out.println("Modelo: " + veiculo.consultarModelo());
+            System.out.printf("Diária: R$ %.2f%n", veiculo.consultarDiariaBase());
+            System.out.println("Disponível: " + veiculo.isDisponivel());
+            System.out.println("Em manutenção: " + veiculo.isEmManutencao());
+        }
+    }
+
     private static void cadastrarVeiculo(Scanner scanner, Locadora locadora) {
         System.out.println("Tipo: 1. Carro  2. Moto  3. Van");
         System.out.print("Escolha o tipo: ");
@@ -169,23 +188,6 @@ public class Main {
 
         locadora.cadastrarVeiculo(veiculo);
         System.out.println("Veículo cadastrado com sucesso.");
-    }
-
-    private static void buscarVeiculo(Scanner scanner, Locadora locadora) {
-        System.out.print("Digite a placa: ");
-        String placa = scanner.nextLine();
-
-        Veiculo veiculo = locadora.buscarVeiculoPorPlaca(placa);
-
-        if (veiculo == null) {
-            System.out.println("Veículo não encontrado.");
-        } else {
-            System.out.println("Placa: " + veiculo.consultarPlaca());
-            System.out.println("Modelo: " + veiculo.consultarModelo());
-            System.out.printf("Diária: R$ %.2f%n", veiculo.consultarDiariaBase());
-            System.out.println("Disponível: " + veiculo.isDisponivel());
-            System.out.println("Em manutenção: " + veiculo.isEmManutencao());
-        }
     }
 
     private static void alterarDiaria(Scanner scanner, Locadora locadora) {

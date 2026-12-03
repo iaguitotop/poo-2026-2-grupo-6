@@ -30,20 +30,20 @@ public abstract class Veiculo {
 
     public abstract double calcularAluguel(int dias);
 
-    public String consultarPlaca() {
-        return placa;
-    }
-
     public String consultarModelo() {
         return modelo;
     }
 
-    public double consultarDiariaBase() {
-        return diariaBase;
+    public String consultarPlaca() {
+        return placa;
     }
 
     public boolean isDisponivel() {
         return disponivel;
+    }
+
+    public double consultarDiariaBase() {
+        return diariaBase;
     }
 
     public boolean isEmManutencao() {
